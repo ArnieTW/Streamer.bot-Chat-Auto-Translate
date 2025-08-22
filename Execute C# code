@@ -105,12 +105,12 @@ public class CPHInline
         string[] temp = Array.Empty<string>(); // Initialize with empty array
         string understoodLanguagesStr = CPH.GetGlobalVar<string>("translator_understood_langs", true);
 
-        if (!string.IsNullOrWhiteSpace(understoodLanguagesStr))
-        {
-            temp = understoodLanguagesStr.Split(',', StringSplitOptions.RemoveEmptyEntries)
-                .Select(lang => lang.Trim().ToLowerInvariant())
-                .ToArray();
-        }
+		if (!string.IsNullOrWhiteSpace(understoodLanguagesStr))
+		{
+			temp = understoodLanguagesStr.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+				.Select(lang => lang.Trim().ToLowerInvariant())
+				.ToArray();
+		}
 
         // Ensure transToLang is included in understoodLanguages if it's not already there
         if (!Array.Exists(temp, lang => string.Equals(lang, transToLang, StringComparison.OrdinalIgnoreCase)))
@@ -208,10 +208,10 @@ public class CPHInline
 		switch (CurrSource)
 		{
 			case sourceType.stTwitch:
-				CPH.TwitchSendMessage(Message);
+				CPH.SendMessage(Message);
 				break;
 			case sourceType.stKick:
-				CPH.KickSendMessage(Message);
+				CPH.SendKickMessage(Message);
 				break;
 			default:
 				CPH.LogError("[Translation API] Unsupported source type for sending messages.");
